@@ -60,7 +60,7 @@ def create_app(db_path=None):
     @app.get("/")
     def index():
         return jsonify({
-            "project": "Sport Rental API Lite v3",
+            "project": "Sport Rental API Lite v4",
             "resources": list(RESOURCES.keys()),
             "status": "running"
         })
