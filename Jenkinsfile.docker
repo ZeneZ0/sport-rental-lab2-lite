@@ -8,7 +8,7 @@ pipeline {
 
     environment {
         CD_APP_IMAGE = "vladk1402/sport-rental-lab2-app:lite-${BUILD_NUMBER}"
-        CD_NGINX_IMAGE = "vladk1402/sport-rental-lab2-nginx:lite-${BUILD_NUMBER}" 
+        CD_NGINX_IMAGE = "vladk1402/sport-rental-lab2-nginx:lite-${BUILD_NUMBER}"
     }
 
     stages {
@@ -33,6 +33,11 @@ pipeline {
         }
 
         stage('Deploy') {
+            when {
+                expression {
+                    env.GIT_BRANCH == 'origin/main'
+                }
+            }
             steps {
                 bat 'docker pull "%CD_APP_IMAGE%"'
                 bat 'docker pull "%CD_NGINX_IMAGE%"'
@@ -41,6 +46,11 @@ pipeline {
         }
 
         stage('Healthcheck') {
+            when {
+                expression {
+                env.GIT_BRANCH == 'origin/main'
+                }
+            }
             steps {
                 bat 'curl.exe --noproxy "*" -f http://127.0.0.1:8084/api/health'
             }
